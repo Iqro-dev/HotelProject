@@ -1,0 +1,21 @@
+# zależności i buildy
+node_modules/
+dist/
+build/
+.next/
+out/
+coverage/
+
+# sekrety i konfiguracja lokalna
+.env
+.env.local
+
+# system / edytory
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+
+# wygenerowane raporty
+reports/output/
