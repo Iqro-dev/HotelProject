@@ -4,8 +4,10 @@
 -- (po 01_schema.sql i 02_data.sql).
 --
 -- Zawartość:
---   1. sp_issue_invoice  (issue #9)  – wystawienie faktury z rabatem VIP
---                                      i podpięciem zaliczek
+--   1. sp_issue_invoice         (issue #9)  – wystawienie faktury z rabatem VIP
+--                                             i podpięciem zaliczek
+--   2. sp_room_occupancy_report (issue #10) – raport obłożenia i przychodu pokoi
+--                                             w zadanym przedziale dat
 -- =============================================================
 
 SET NAMES utf8mb4;
@@ -223,6 +225,156 @@ BEGIN
     ORDER BY l.line_no;
 
     DROP TEMPORARY TABLE IF EXISTS tmp_invoice_lines;
+END //
+
+-- =============================================================
+-- Procedura 2: sp_room_occupancy_report
+-- Cel biznesowy: generuje raport obłożenia i szacowanego przychodu
+-- z noclegów dla każdego pokoju w zadanym okresie [p_date_from, p_date_to)
+-- (pomijając anulowane rezerwacje). Klasyfikuje poziom obłożenia
+-- każdego pokoju (Brak / Niskie / Średnie / Wysokie / Wyłączony z użytku).
+--
+-- Przydatna do wywoływania z backendu NestJS (CALL) oraz jako źródło
+-- danych dla raportów z grupowaniem / wykresem.
+--
+-- Konstrukcje (issue #10):
+--   * kursor i pętla po wyniku zapytania (CURSOR + LOOP + LEAVE)
+--   * instrukcja warunkowa IF / ELSEIF / ELSE
+--   * obsługa wyjątków (EXIT HANDLER FOR SQLEXCEPTION, CONTINUE HANDLER FOR NOT FOUND)
+--   * własne wyjątki (SIGNAL SQLSTATE '45000')
+--   * zwracanie wielu wierszy i kolumn
+-- =============================================================
+DROP PROCEDURE IF EXISTS sp_room_occupancy_report //
+
+CREATE PROCEDURE sp_room_occupancy_report(
+    IN p_date_from DATE,
+    IN p_date_to   DATE
+)
+BEGIN
+    DECLARE v_total_days      INT UNSIGNED   DEFAULT 0;
+    DECLARE v_done            TINYINT        DEFAULT 0;
+    DECLARE v_room_id         INT UNSIGNED;
+    DECLARE v_room_number     VARCHAR(10);
+    DECLARE v_floor_number    TINYINT;
+    DECLARE v_room_type       VARCHAR(50);
+    DECLARE v_room_status     VARCHAR(20);
+    DECLARE v_booked_nights   INT UNSIGNED   DEFAULT 0;
+    DECLARE v_revenue         DECIMAL(10,2)  DEFAULT 0.00;
+    DECLARE v_occupancy_pct   DECIMAL(5,2)   DEFAULT 0.00;
+    DECLARE v_level           VARCHAR(30);
+
+    DECLARE cur_rooms CURSOR FOR
+        SELECT ro.room_id, ro.room_number, ro.floor_number, rt.name, ro.status
+        FROM room ro
+        INNER JOIN room_type rt ON rt.room_type_id = ro.room_type_id
+        ORDER BY ro.floor_number, ro.room_number;
+
+    DECLARE CONTINUE HANDLER FOR NOT FOUND SET v_done = 1;
+
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        DROP TEMPORARY TABLE IF EXISTS tmp_occupancy_report;
+        RESIGNAL;
+    END;
+
+    -- 1. Walidacja zakresu dat
+    IF p_date_from IS NULL OR p_date_to IS NULL THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Daty początkowa i końcowa nie mogą być puste (NULL).';
+    END IF;
+
+    IF p_date_to <= p_date_from THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Data końcowa musi być późniejsza niż data początkowa.';
+    END IF;
+
+    SET v_total_days = DATEDIFF(p_date_to, p_date_from);
+
+    IF v_total_days > 366 THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Maksymalna długość raportowanego okresu wynosi 366 dni.';
+    END IF;
+
+    -- 2. Tabela tymczasowa na wyniki raportu
+    DROP TEMPORARY TABLE IF EXISTS tmp_occupancy_report;
+    CREATE TEMPORARY TABLE tmp_occupancy_report (
+        room_number        VARCHAR(10)   NOT NULL,
+        floor_number       TINYINT       NOT NULL,
+        room_type          VARCHAR(50)   NOT NULL,
+        current_status     VARCHAR(20)   NOT NULL,
+        booked_nights      INT UNSIGNED  NOT NULL,
+        total_days         INT UNSIGNED  NOT NULL,
+        occupancy_pct      DECIMAL(5,2)  NOT NULL,
+        estimated_revenue  DECIMAL(10,2) NOT NULL,
+        occupancy_level    VARCHAR(30)   NOT NULL
+    );
+
+    -- 3. Iteracja po wszystkich pokojach i wyliczenie obłożenia w oknie dat
+    SET v_done = 0;
+    OPEN cur_rooms;
+
+    rooms_loop: LOOP
+        FETCH cur_rooms INTO v_room_id, v_room_number, v_floor_number, v_room_type, v_room_status;
+        IF v_done = 1 THEN
+            LEAVE rooms_loop;
+        END IF;
+
+        SELECT COALESCE(SUM(DATEDIFF(
+                   LEAST(rr.date_to, p_date_to),
+                   GREATEST(rr.date_from, p_date_from)
+               )), 0),
+               COALESCE(SUM(DATEDIFF(
+                   LEAST(rr.date_to, p_date_to),
+                   GREATEST(rr.date_from, p_date_from)
+               ) * rr.price_per_night), 0.00)
+        INTO v_booked_nights, v_revenue
+        FROM reservation_room rr
+        INNER JOIN reservation r ON r.reservation_id = rr.reservation_id
+        WHERE rr.room_id = v_room_id
+          AND r.status <> 'CANCELLED'
+          AND rr.date_from < p_date_to
+          AND rr.date_to   > p_date_from;
+
+        SET v_occupancy_pct = ROUND((v_booked_nights / v_total_days) * 100, 2);
+
+        IF v_room_status = 'MAINTENANCE' AND v_booked_nights = 0 THEN
+            SET v_level = 'Wyłączony z użytku';
+        ELSEIF v_occupancy_pct = 0 THEN
+            SET v_level = 'Brak obłożenia';
+        ELSEIF v_occupancy_pct < 10 THEN
+            SET v_level = 'Niskie';
+        ELSEIF v_occupancy_pct < 25 THEN
+            SET v_level = 'Średnie';
+        ELSE
+            SET v_level = 'Wysokie';
+        END IF;
+
+        INSERT INTO tmp_occupancy_report (
+            room_number, floor_number, room_type, current_status,
+            booked_nights, total_days, occupancy_pct, estimated_revenue, occupancy_level
+        )
+        VALUES (
+            v_room_number, v_floor_number, v_room_type, v_room_status,
+            v_booked_nights, v_total_days, v_occupancy_pct, v_revenue, v_level
+        );
+    END LOOP;
+
+    CLOSE cur_rooms;
+
+    -- 4. Zwrócenie raportu posortowanego malejąco wg obłożenia
+    SELECT room_number,
+           floor_number,
+           room_type,
+           current_status,
+           booked_nights,
+           total_days,
+           occupancy_pct,
+           estimated_revenue,
+           occupancy_level
+    FROM tmp_occupancy_report
+    ORDER BY occupancy_pct DESC, estimated_revenue DESC, room_number;
+
+    DROP TEMPORARY TABLE IF EXISTS tmp_occupancy_report;
 END //
 
 DELIMITER ;
