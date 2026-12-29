@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2600" height="1820" viewBox="0 0 2600 1820">
+<rect x="0" y="0" width="2600" height="1820" fill="#FFFFFF"/>
+<rect x="20" y="20" width="2560" height="1780" rx="12" fill="none" stroke="#CBD5E1" stroke-width="2"/>
+<text x="1300.0" y="56.0" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="bold" fill="#0F172A" text-anchor="middle" dominant-baseline="central">Diagram modelu relacyjnego – HotelProject (MariaDB, 14 tabel)</text>
+<text x="1300.0" y="88.0" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="normal" fill="#475569" text-anchor="middle" dominant-baseline="central">Wynik konwersji modelu ER → schemat relacyjny (sql/01_schema.sql) • relacje FK → PK z licznościami (crow's foot) • ograniczenia PK / FK / UQ</text>
+<rect x="55.0" y="190.0" width="340.0" height="132.0" rx="6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="2.1"/>
+<rect x="56.0" y="191.0" width="338.0" height="33.0" rx="5" fill="#DBEAFE"/>
+<line x1="55.0" y1="224.0" x2="395.0" y2="224.0" stroke="#1E40AF" stroke-width="1.5"/>
+<text x="67.0" y="207.0" font-family="DejaVu Sans Mono, monospace" font-size="14.5" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="central">job_position</text>
+<rect x="65.0" y="231.0" width="24.0" height="16" rx="3" fill="#FEF08A"/>
+<text x="77.0" y="239.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#854D0E" text-anchor="middle" dominant-baseline="central">PK</text>
+<text x="131.0" y="239.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="central">position_id</text>
+<text x="385.0" y="239.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">INT UNSIGNED</text>
+<rect x="65.0" y="253.0" width="24.0" height="16" rx="3" fill="#DCFCE7"/>
+<text x="77.0" y="261.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#166534" text-anchor="middle" dominant-baseline="central">UQ</text>
+<text x="131.0" y="261.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">name</text>
+<text x="385.0" y="261.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">VARCHAR(60)</text>
+<text x="69.0" y="283.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">min_salary</text>
+<text x="385.0" y="283.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">DECIMAL(8,2)</text>
+<text x="69.0" y="305.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">max_salary</text>
+<text x="385.0" y="305.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">DECIMAL(8,2)</text>
+<rect x="515.0" y="180.0" width="375.0" height="176.0" rx="6" fill="#F5F3FF" stroke="#6D28D9" stroke-width="2.1"/>
+<rect x="516.0" y="181.0" width="373.0" height="33.0" rx="5" fill="#EDE9FE"/>
+<line x1="515.0" y1="214.0" x2="890.0" y2="214.0" stroke="#6D28D9" stroke-width="1.5"/>
+<text x="527.0" y="197.0" font-family="DejaVu Sans Mono, monospace" font-size="14.5" font-weight="bold" fill="#4C1D95" text-anchor="start" dominant-baseline="central">employee</text>
+<text x="880.0" y="197.0" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="normal" fill="#6D28D9" text-anchor="end" dominant-baseline="central" font-style="italic">podtyp person</text>
+<rect x="525.0" y="221.0" width="40.5" height="16" rx="3" fill="#FEF08A"/>
+<text x="545.2" y="229.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#854D0E" text-anchor="middle" dominant-baseline="central">PK,FK</text>
+<text x="591.0" y="229.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="central">person_id</text>
+<text x="880.0" y="229.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">INT UNSIGNED</text>
+<rect x="525.0" y="243.0" width="24.0" height="16" rx="3" fill="#E0E7FF"/>
+<text x="537.0" y="251.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#3730A3" text-anchor="middle" dominant-baseline="central">FK</text>
+<text x="591.0" y="251.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">position_id</text>
+<text x="880.0" y="251.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">INT UNSIGNED</text>
+<rect x="525.0" y="265.0" width="24.0" height="16" rx="3" fill="#E0E7FF"/>
+<text x="537.0" y="273.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#3730A3" text-anchor="middle" dominant-baseline="central">FK</text>
+<text x="591.0" y="273.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">supervisor_id</text>
+<text x="880.0" y="273.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">INT UNSIGNED NULL</text>
+<text x="529.0" y="295.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">hire_date</text>
+<text x="880.0" y="295.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">DATE</text>
+<text x="529.0" y="317.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">salary</text>
+<text x="880.0" y="317.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">DECIMAL(8,2)</text>
+<text x="529.0" y="339.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">is_active</text>
+<text x="880.0" y="339.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">BOOLEAN</text>
+<rect x="1045.0" y="140.0" width="390.0" height="242.0" rx="6" fill="#F5F3FF" stroke="#6D28D9" stroke-width="2.1"/>
+<rect x="1046.0" y="141.0" width="388.0" height="33.0" rx="5" fill="#EDE9FE"/>
+<line x1="1045.0" y1="174.0" x2="1435.0" y2="174.0" stroke="#6D28D9" stroke-width="1.5"/>
+<text x="1057.0" y="157.0" font-family="DejaVu Sans Mono, monospace" font-size="14.5" font-weight="bold" fill="#4C1D95" text-anchor="start" dominant-baseline="central">person</text>
+<text x="1425.0" y="157.0" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="normal" fill="#6D28D9" text-anchor="end" dominant-baseline="central" font-style="italic">nadtyp</text>
+<rect x="1055.0" y="181.0" width="24.0" height="16" rx="3" fill="#FEF08A"/>
+<text x="1067.0" y="189.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#854D0E" text-anchor="middle" dominant-baseline="central">PK</text>
+<text x="1121.0" y="189.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="central">person_id</text>
+<text x="1425.0" y="189.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">INT UNSIGNED</text>
+<text x="1059.0" y="211.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">first_name</text>
+<text x="1425.0" y="211.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">VARCHAR(50)</text>
+<text x="1059.0" y="233.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">last_name</text>
+<text x="1425.0" y="233.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">VARCHAR(80)</text>
+<rect x="1055.0" y="247.0" width="24.0" height="16" rx="3" fill="#DCFCE7"/>
+<text x="1067.0" y="255.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#166534" text-anchor="middle" dominant-baseline="central">UQ</text>
+<text x="1121.0" y="255.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">email</text>
+<text x="1425.0" y="255.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">VARCHAR(120)</text>
+<text x="1059.0" y="277.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">birth_date</text>
+<text x="1425.0" y="277.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">DATE</text>
+<text x="1059.0" y="299.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">postal_code</text>
+<text x="1425.0" y="299.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">VARCHAR(10) NULL</text>
+<text x="1059.0" y="321.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">city</text>
+<text x="1425.0" y="321.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">VARCHAR(80) NULL</text>
+<text x="1059.0" y="343.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">street</text>
+<text x="1425.0" y="343.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">VARCHAR(120) NULL</text>
+<text x="1059.0" y="365.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">country</text>
+<text x="1425.0" y="365.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">VARCHAR(60)</text>
+<rect x="1585.0" y="180.0" width="385.0" height="154.0" rx="6" fill="#F5F3FF" stroke="#6D28D9" stroke-width="2.1"/>
+<rect x="1586.0" y="181.0" width="383.0" height="33.0" rx="5" fill="#EDE9FE"/>
+<line x1="1585.0" y1="214.0" x2="1970.0" y2="214.0" stroke="#6D28D9" stroke-width="1.5"/>
+<text x="1597.0" y="197.0" font-family="DejaVu Sans Mono, monospace" font-size="14.5" font-weight="bold" fill="#4C1D95" text-anchor="start" dominant-baseline="central">guest</text>
+<text x="1960.0" y="197.0" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="normal" fill="#6D28D9" text-anchor="end" dominant-baseline="central" font-style="italic">podtyp person</text>
+<rect x="1595.0" y="221.0" width="40.5" height="16" rx="3" fill="#FEF08A"/>
+<text x="1615.2" y="229.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#854D0E" text-anchor="middle" dominant-baseline="central">PK,FK</text>
+<text x="1661.0" y="229.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="central">person_id</text>
+<text x="1960.0" y="229.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">INT UNSIGNED</text>
+<rect x="1595.0" y="243.0" width="24.0" height="16" rx="3" fill="#DCFCE7"/>
+<text x="1607.0" y="251.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#166534" text-anchor="middle" dominant-baseline="central">UQ</text>
+<text x="1661.0" y="251.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">document_number</text>
+<text x="1960.0" y="251.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">VARCHAR(30)</text>
+<text x="1599.0" y="273.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">nationality</text>
+<text x="1960.0" y="273.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">VARCHAR(50)</text>
+<text x="1599.0" y="295.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">is_vip</text>
+<text x="1960.0" y="295.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">BOOLEAN</text>
+<text x="1599.0" y="317.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">registration_date</text>
+<text x="1960.0" y="317.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">DATE</text>
+<rect x="2115.0" y="200.0" width="405.0" height="88.0" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="2.1"/>
+<rect x="2116.0" y="201.0" width="403.0" height="33.0" rx="5" fill="#DCFCE7"/>
+<line x1="2115.0" y1="234.0" x2="2520.0" y2="234.0" stroke="#15803D" stroke-width="1.5"/>
+<text x="2127.0" y="217.0" font-family="DejaVu Sans Mono, monospace" font-size="14.5" font-weight="bold" fill="#14532D" text-anchor="start" dominant-baseline="central">guest_phone</text>
+<text x="2510.0" y="217.0" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="normal" fill="#15803D" text-anchor="end" dominant-baseline="central" font-style="italic">wielowartościowy</text>
+<rect x="2125.0" y="241.0" width="40.5" height="16" rx="3" fill="#FEF08A"/>
+<text x="2145.2" y="249.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#854D0E" text-anchor="middle" dominant-baseline="central">PK,FK</text>
+<text x="2191.0" y="249.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="central">person_id</text>
+<text x="2510.0" y="249.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">INT UNSIGNED</text>
+<rect x="2125.0" y="263.0" width="24.0" height="16" rx="3" fill="#FEF08A"/>
+<text x="2137.0" y="271.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#854D0E" text-anchor="middle" dominant-baseline="central">PK</text>
+<text x="2191.0" y="271.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="central">phone</text>
+<text x="2510.0" y="271.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">VARCHAR(20)</text>
+<rect x="65.0" y="760.0" width="355.0" height="176.0" rx="6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="2.1"/>
+<rect x="66.0" y="761.0" width="353.0" height="33.0" rx="5" fill="#DBEAFE"/>
+<line x1="65.0" y1="794.0" x2="420.0" y2="794.0" stroke="#1E40AF" stroke-width="1.5"/>
+<text x="77.0" y="777.0" font-family="DejaVu Sans Mono, monospace" font-size="14.5" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="central">cleaning</text>
+<rect x="75.0" y="801.0" width="24.0" height="16" rx="3" fill="#FEF08A"/>
+<text x="87.0" y="809.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#854D0E" text-anchor="middle" dominant-baseline="central">PK</text>
+<text x="141.0" y="809.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="central">cleaning_id</text>
+<text x="410.0" y="809.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">INT UNSIGNED</text>
+<rect x="75.0" y="823.0" width="24.0" height="16" rx="3" fill="#E0E7FF"/>
+<text x="87.0" y="831.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#3730A3" text-anchor="middle" dominant-baseline="central">FK</text>
+<text x="141.0" y="831.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">room_id</text>
+<text x="410.0" y="831.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">INT UNSIGNED</text>
+<rect x="75.0" y="845.0" width="24.0" height="16" rx="3" fill="#E0E7FF"/>
+<text x="87.0" y="853.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#3730A3" text-anchor="middle" dominant-baseline="central">FK</text>
+<text x="141.0" y="853.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">employee_id</text>
+<text x="410.0" y="853.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">INT UNSIGNED</text>
+<text x="79.0" y="875.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">cleaning_date</text>
+<text x="410.0" y="875.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">DATE</text>
+<text x="79.0" y="897.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">status</text>
+<text x="410.0" y="897.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">ENUM(...)</text>
+<text x="79.0" y="919.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">notes</text>
+<text x="410.0" y="919.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">VARCHAR(255) NULL</text>
+<rect x="1045.0" y="740.0" width="395.0" height="176.0" rx="6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="2.1"/>
+<rect x="1046.0" y="741.0" width="393.0" height="33.0" rx="5" fill="#DBEAFE"/>
+<line x1="1045.0" y1="774.0" x2="1440.0" y2="774.0" stroke="#1E40AF" stroke-width="1.5"/>
+<text x="1057.0" y="757.0" font-family="DejaVu Sans Mono, monospace" font-size="14.5" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="central">reservation</text>
+<rect x="1055.0" y="781.0" width="24.0" height="16" rx="3" fill="#FEF08A"/>
+<text x="1067.0" y="789.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#854D0E" text-anchor="middle" dominant-baseline="central">PK</text>
+<text x="1121.0" y="789.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="central">reservation_id</text>
+<text x="1430.0" y="789.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">INT UNSIGNED</text>
+<rect x="1055.0" y="803.0" width="24.0" height="16" rx="3" fill="#E0E7FF"/>
+<text x="1067.0" y="811.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#3730A3" text-anchor="middle" dominant-baseline="central">FK</text>
+<text x="1121.0" y="811.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">guest_id</text>
+<text x="1430.0" y="811.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">INT UNSIGNED</text>
+<rect x="1055.0" y="825.0" width="24.0" height="16" rx="3" fill="#E0E7FF"/>
+<text x="1067.0" y="833.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#3730A3" text-anchor="middle" dominant-baseline="central">FK</text>
+<text x="1121.0" y="833.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">receptionist_id</text>
+<text x="1430.0" y="833.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">INT UNSIGNED NULL</text>
+<text x="1059.0" y="855.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">created_at</text>
+<text x="1430.0" y="855.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">DATETIME</text>
+<text x="1059.0" y="877.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">status</text>
+<text x="1430.0" y="877.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">ENUM(...)</text>
+<text x="1059.0" y="899.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">notes</text>
+<text x="1430.0" y="899.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">VARCHAR(255) NULL</text>
+<rect x="1585.0" y="745.0" width="420.0" height="154.0" rx="6" fill="#FFF7ED" stroke="#C2410C" stroke-width="2.1"/>
+<rect x="1586.0" y="746.0" width="418.0" height="33.0" rx="5" fill="#FFEDD5"/>
+<line x1="1585.0" y1="779.0" x2="2005.0" y2="779.0" stroke="#C2410C" stroke-width="1.5"/>
+<text x="1597.0" y="762.0" font-family="DejaVu Sans Mono, monospace" font-size="14.5" font-weight="bold" fill="#9A3412" text-anchor="start" dominant-baseline="central">reservation_service</text>
+<text x="1995.0" y="762.0" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="normal" fill="#C2410C" text-anchor="end" dominant-baseline="central" font-style="italic">tabela łącząca M:N</text>
+<rect x="1595.0" y="786.0" width="40.5" height="16" rx="3" fill="#FEF08A"/>
+<text x="1615.2" y="794.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#854D0E" text-anchor="middle" dominant-baseline="central">PK,FK</text>
+<text x="1661.0" y="794.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="central">reservation_id</text>
+<text x="1995.0" y="794.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">INT UNSIGNED</text>
+<rect x="1595.0" y="808.0" width="40.5" height="16" rx="3" fill="#FEF08A"/>
+<text x="1615.2" y="816.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#854D0E" text-anchor="middle" dominant-baseline="central">PK,FK</text>
+<text x="1661.0" y="816.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="central">service_id</text>
+<text x="1995.0" y="816.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">INT UNSIGNED</text>
+<rect x="1595.0" y="830.0" width="24.0" height="16" rx="3" fill="#FEF08A"/>
+<text x="1607.0" y="838.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#854D0E" text-anchor="middle" dominant-baseline="central">PK</text>
+<text x="1661.0" y="838.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="central">service_date</text>
+<text x="1995.0" y="838.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">DATE</text>
+<text x="1599.0" y="860.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">quantity</text>
+<text x="1995.0" y="860.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">SMALLINT UNS.</text>
+<text x="1599.0" y="882.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">unit_price</text>
+<text x="1995.0" y="882.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">DECIMAL(8,2)</text>
+<rect x="2150.0" y="760.0" width="365.0" height="132.0" rx="6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="2.1"/>
+<rect x="2151.0" y="761.0" width="363.0" height="33.0" rx="5" fill="#DBEAFE"/>
+<line x1="2150.0" y1="794.0" x2="2515.0" y2="794.0" stroke="#1E40AF" stroke-width="1.5"/>
+<text x="2162.0" y="777.0" font-family="DejaVu Sans Mono, monospace" font-size="14.5" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="central">service</text>
+<rect x="2160.0" y="801.0" width="24.0" height="16" rx="3" fill="#FEF08A"/>
+<text x="2172.0" y="809.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#854D0E" text-anchor="middle" dominant-baseline="central">PK</text>
+<text x="2226.0" y="809.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="central">service_id</text>
+<text x="2505.0" y="809.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">INT UNSIGNED</text>
+<rect x="2160.0" y="823.0" width="24.0" height="16" rx="3" fill="#DCFCE7"/>
+<text x="2172.0" y="831.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#166534" text-anchor="middle" dominant-baseline="central">UQ</text>
+<text x="2226.0" y="831.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">name</text>
+<text x="2505.0" y="831.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">VARCHAR(80)</text>
+<text x="2164.0" y="853.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">price</text>
+<text x="2505.0" y="853.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">DECIMAL(8,2)</text>
+<text x="2164.0" y="875.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">description</text>
+<text x="2505.0" y="875.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">VARCHAR(255) NULL</text>
+<rect x="55.0" y="1300.0" width="365.0" height="154.0" rx="6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="2.1"/>
+<rect x="56.0" y="1301.0" width="363.0" height="33.0" rx="5" fill="#DBEAFE"/>
+<line x1="55.0" y1="1334.0" x2="420.0" y2="1334.0" stroke="#1E40AF" stroke-width="1.5"/>
+<text x="67.0" y="1317.0" font-family="DejaVu Sans Mono, monospace" font-size="14.5" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="central">room_type</text>
+<rect x="65.0" y="1341.0" width="24.0" height="16" rx="3" fill="#FEF08A"/>
+<text x="77.0" y="1349.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#854D0E" text-anchor="middle" dominant-baseline="central">PK</text>
+<text x="131.0" y="1349.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="central">room_type_id</text>
+<text x="410.0" y="1349.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">INT UNSIGNED</text>
+<rect x="65.0" y="1363.0" width="24.0" height="16" rx="3" fill="#DCFCE7"/>
+<text x="77.0" y="1371.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#166534" text-anchor="middle" dominant-baseline="central">UQ</text>
+<text x="131.0" y="1371.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">name</text>
+<text x="410.0" y="1371.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">VARCHAR(50)</text>
+<text x="69.0" y="1393.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">capacity</text>
+<text x="410.0" y="1393.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">TINYINT UNS.</text>
+<text x="69.0" y="1415.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">price_per_night</text>
+<text x="410.0" y="1415.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">DECIMAL(8,2)</text>
+<text x="69.0" y="1437.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">description</text>
+<text x="410.0" y="1437.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">VARCHAR(255) NULL</text>
+<rect x="515.0" y="1300.0" width="355.0" height="154.0" rx="6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="2.1"/>
+<rect x="516.0" y="1301.0" width="353.0" height="33.0" rx="5" fill="#DBEAFE"/>
+<line x1="515.0" y1="1334.0" x2="870.0" y2="1334.0" stroke="#1E40AF" stroke-width="1.5"/>
+<text x="527.0" y="1317.0" font-family="DejaVu Sans Mono, monospace" font-size="14.5" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="central">room</text>
+<rect x="525.0" y="1341.0" width="24.0" height="16" rx="3" fill="#FEF08A"/>
+<text x="537.0" y="1349.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#854D0E" text-anchor="middle" dominant-baseline="central">PK</text>
+<text x="591.0" y="1349.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="central">room_id</text>
+<text x="860.0" y="1349.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">INT UNSIGNED</text>
+<rect x="525.0" y="1363.0" width="24.0" height="16" rx="3" fill="#DCFCE7"/>
+<text x="537.0" y="1371.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#166534" text-anchor="middle" dominant-baseline="central">UQ</text>
+<text x="591.0" y="1371.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">room_number</text>
+<text x="860.0" y="1371.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">VARCHAR(10)</text>
+<text x="529.0" y="1393.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">floor_number</text>
+<text x="860.0" y="1393.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">TINYINT</text>
+<rect x="525.0" y="1407.0" width="24.0" height="16" rx="3" fill="#E0E7FF"/>
+<text x="537.0" y="1415.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#3730A3" text-anchor="middle" dominant-baseline="central">FK</text>
+<text x="591.0" y="1415.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">room_type_id</text>
+<text x="860.0" y="1415.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">INT UNSIGNED</text>
+<text x="529.0" y="1437.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">status</text>
+<text x="860.0" y="1437.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">ENUM(...)</text>
+<rect x="515.0" y="1020.0" width="415.0" height="176.0" rx="6" fill="#FFF7ED" stroke="#C2410C" stroke-width="2.1"/>
+<rect x="516.0" y="1021.0" width="413.0" height="33.0" rx="5" fill="#FFEDD5"/>
+<line x1="515.0" y1="1054.0" x2="930.0" y2="1054.0" stroke="#C2410C" stroke-width="1.5"/>
+<text x="527.0" y="1037.0" font-family="DejaVu Sans Mono, monospace" font-size="14.5" font-weight="bold" fill="#9A3412" text-anchor="start" dominant-baseline="central">reservation_room</text>
+<text x="920.0" y="1037.0" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="normal" fill="#C2410C" text-anchor="end" dominant-baseline="central" font-style="italic">tabela łącząca M:N</text>
+<rect x="525.0" y="1061.0" width="40.5" height="16" rx="3" fill="#FEF08A"/>
+<text x="545.2" y="1069.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#854D0E" text-anchor="middle" dominant-baseline="central">PK,FK</text>
+<text x="591.0" y="1069.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="central">reservation_id</text>
+<text x="920.0" y="1069.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">INT UNSIGNED</text>
+<rect x="525.0" y="1083.0" width="40.5" height="16" rx="3" fill="#FEF08A"/>
+<text x="545.2" y="1091.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#854D0E" text-anchor="middle" dominant-baseline="central">PK,FK</text>
+<text x="591.0" y="1091.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="central">room_id</text>
+<text x="920.0" y="1091.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">INT UNSIGNED</text>
+<text x="529.0" y="1113.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">date_from</text>
+<text x="920.0" y="1113.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">DATE</text>
+<text x="529.0" y="1135.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">date_to</text>
+<text x="920.0" y="1135.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">DATE</text>
+<text x="529.0" y="1157.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">price_per_night</text>
+<text x="920.0" y="1157.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">DECIMAL(8,2)</text>
+<text x="529.0" y="1179.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">guest_count</text>
+<text x="920.0" y="1179.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">TINYINT UNS.</text>
+<rect x="1045.0" y="1300.0" width="395.0" height="176.0" rx="6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="2.1"/>
+<rect x="1046.0" y="1301.0" width="393.0" height="33.0" rx="5" fill="#DBEAFE"/>
+<line x1="1045.0" y1="1334.0" x2="1440.0" y2="1334.0" stroke="#1E40AF" stroke-width="1.5"/>
+<text x="1057.0" y="1317.0" font-family="DejaVu Sans Mono, monospace" font-size="14.5" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="central">payment</text>
+<rect x="1055.0" y="1341.0" width="24.0" height="16" rx="3" fill="#FEF08A"/>
+<text x="1067.0" y="1349.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#854D0E" text-anchor="middle" dominant-baseline="central">PK</text>
+<text x="1121.0" y="1349.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="central">payment_id</text>
+<text x="1430.0" y="1349.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">INT UNSIGNED</text>
+<rect x="1055.0" y="1363.0" width="24.0" height="16" rx="3" fill="#E0E7FF"/>
+<text x="1067.0" y="1371.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#3730A3" text-anchor="middle" dominant-baseline="central">FK</text>
+<text x="1121.0" y="1371.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">reservation_id</text>
+<text x="1430.0" y="1371.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">INT UNSIGNED</text>
+<rect x="1055.0" y="1385.0" width="24.0" height="16" rx="3" fill="#E0E7FF"/>
+<text x="1067.0" y="1393.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#3730A3" text-anchor="middle" dominant-baseline="central">FK</text>
+<text x="1121.0" y="1393.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">invoice_id</text>
+<text x="1430.0" y="1393.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">INT UNSIGNED NULL</text>
+<text x="1059.0" y="1415.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">amount</text>
+<text x="1430.0" y="1415.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">DECIMAL(10,2)</text>
+<text x="1059.0" y="1437.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">paid_at</text>
+<text x="1430.0" y="1437.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">DATETIME</text>
+<text x="1059.0" y="1459.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">method</text>
+<text x="1430.0" y="1459.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">ENUM(...)</text>
+<rect x="1720.0" y="1295.0" width="435.0" height="176.0" rx="6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="2.1"/>
+<rect x="1721.0" y="1296.0" width="433.0" height="33.0" rx="5" fill="#DBEAFE"/>
+<line x1="1720.0" y1="1329.0" x2="2155.0" y2="1329.0" stroke="#1E40AF" stroke-width="1.5"/>
+<text x="1732.0" y="1312.0" font-family="DejaVu Sans Mono, monospace" font-size="14.5" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="central">invoice</text>
+<text x="2145.0" y="1312.0" font-family="DejaVu Sans, sans-serif" font-size="10" font-weight="normal" fill="#1E40AF" text-anchor="end" dominant-baseline="central" font-style="italic">1 : 0..1 z reservation</text>
+<rect x="1730.0" y="1336.0" width="24.0" height="16" rx="3" fill="#FEF08A"/>
+<text x="1742.0" y="1344.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#854D0E" text-anchor="middle" dominant-baseline="central">PK</text>
+<text x="1796.0" y="1344.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="central">invoice_id</text>
+<text x="2145.0" y="1344.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">INT UNSIGNED</text>
+<rect x="1730.0" y="1358.0" width="24.0" height="16" rx="3" fill="#E0E7FF"/>
+<text x="1742.0" y="1366.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#3730A3" text-anchor="middle" dominant-baseline="central">FK</text>
+<rect x="1758.0" y="1358.0" width="24.0" height="16" rx="3" fill="#DCFCE7"/>
+<text x="1770.0" y="1366.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#166534" text-anchor="middle" dominant-baseline="central">UQ</text>
+<text x="1788.0" y="1366.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">reservation_id</text>
+<text x="2145.0" y="1366.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">INT UNSIGNED</text>
+<rect x="1730.0" y="1380.0" width="24.0" height="16" rx="3" fill="#DCFCE7"/>
+<text x="1742.0" y="1388.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#166534" text-anchor="middle" dominant-baseline="central">UQ</text>
+<text x="1796.0" y="1388.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">invoice_number</text>
+<text x="2145.0" y="1388.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">VARCHAR(30)</text>
+<text x="1734.0" y="1410.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">issue_date</text>
+<text x="2145.0" y="1410.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">DATE</text>
+<text x="1734.0" y="1432.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">net_amount</text>
+<text x="2145.0" y="1432.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">DECIMAL(10,2)</text>
+<text x="1734.0" y="1454.0" font-family="DejaVu Sans Mono, monospace" font-size="11.3" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">vat_rate</text>
+<text x="2145.0" y="1454.0" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="normal" fill="#475569" text-anchor="end" dominant-baseline="central">DECIMAL(4,2)</text>
+<polyline points="395.0,239.0 455.0,239.0 455.0,251.0 515.0,251.0" fill="none" stroke="#334155" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="406.0" y1="232.0" x2="406.0" y2="246.0" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<line x1="412.0" y1="232.0" x2="412.0" y2="246.0" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<line x1="502.0" y1="251.0" x2="515.0" y2="258.5" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<line x1="502.0" y1="251.0" x2="515.0" y2="243.5" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<circle cx="495.0" cy="251.0" r="4.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+<polyline points="1045.0,189.0 965.0,189.0 965.0,229.0 890.0,229.0" fill="none" stroke="#6D28D9" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1034.0" y1="196.0" x2="1034.0" y2="182.0" stroke="#6D28D9" stroke-width="2" stroke-linecap="round"/>
+<line x1="1028.0" y1="196.0" x2="1028.0" y2="182.0" stroke="#6D28D9" stroke-width="2" stroke-linecap="round"/>
+<line x1="901.0" y1="222.0" x2="901.0" y2="236.0" stroke="#6D28D9" stroke-width="2" stroke-linecap="round"/>
+<circle cx="910.0" cy="229.0" r="4.5" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.8"/>
+<polyline points="1435.0,189.0 1510.0,189.0 1510.0,229.0 1585.0,229.0" fill="none" stroke="#6D28D9" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1446.0" y1="182.0" x2="1446.0" y2="196.0" stroke="#6D28D9" stroke-width="2" stroke-linecap="round"/>
+<line x1="1452.0" y1="182.0" x2="1452.0" y2="196.0" stroke="#6D28D9" stroke-width="2" stroke-linecap="round"/>
+<line x1="1574.0" y1="236.0" x2="1574.0" y2="222.0" stroke="#6D28D9" stroke-width="2" stroke-linecap="round"/>
+<circle cx="1565.0" cy="229.0" r="4.5" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.8"/>
+<polyline points="1970.0,229.0 2045.0,229.0 2045.0,249.0 2115.0,249.0" fill="none" stroke="#15803D" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1981.0" y1="222.0" x2="1981.0" y2="236.0" stroke="#15803D" stroke-width="2" stroke-linecap="round"/>
+<line x1="1987.0" y1="222.0" x2="1987.0" y2="236.0" stroke="#15803D" stroke-width="2" stroke-linecap="round"/>
+<line x1="2102.0" y1="249.0" x2="2115.0" y2="256.5" stroke="#15803D" stroke-width="2" stroke-linecap="round"/>
+<line x1="2102.0" y1="249.0" x2="2115.0" y2="241.5" stroke="#15803D" stroke-width="2" stroke-linecap="round"/>
+<circle cx="2095.0" cy="249.0" r="4.5" fill="#FFFFFF" stroke="#15803D" stroke-width="1.8"/>
+<polyline points="650.0,356.0 650.0,415.0 945.0,415.0 945.0,273.0 890.0,273.0" fill="none" stroke="#6D28D9" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="657.0" y1="367.0" x2="643.0" y2="367.0" stroke="#6D28D9" stroke-width="2" stroke-linecap="round"/>
+<circle cx="650.0" cy="376.0" r="4.5" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.8"/>
+<line x1="903.0" y1="273.0" x2="890.0" y2="265.5" stroke="#6D28D9" stroke-width="2" stroke-linecap="round"/>
+<line x1="903.0" y1="273.0" x2="890.0" y2="280.5" stroke="#6D28D9" stroke-width="2" stroke-linecap="round"/>
+<circle cx="910.0" cy="273.0" r="4.5" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.8"/>
+<rect x="735" y="405" width="135" height="19" rx="3" fill="#FFFFFF"/>
+<text x="802.0" y="415.0" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" fill="#6D28D9" text-anchor="middle" dominant-baseline="central" font-style="italic">supervisor_id (unarny)</text>
+<polyline points="560.0,356.0 560.0,560.0 242.0,560.0 242.5,760.0" fill="none" stroke="#334155" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="567.0" y1="367.0" x2="553.0" y2="367.0" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<line x1="567.0" y1="373.0" x2="553.0" y2="373.0" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<line x1="242.5" y1="747.0" x2="235.0" y2="760.0" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<line x1="242.5" y1="747.0" x2="250.0" y2="760.0" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<circle cx="242.5" cy="740.0" r="4.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+<polyline points="700.0,356.0 700.0,560.0 1185.0,560.0 1183.2,740.0" fill="none" stroke="#334155" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="707.0" y1="367.0" x2="693.0" y2="367.0" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<circle cx="700.0" cy="376.0" r="4.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+<line x1="1183.4" y1="727.0" x2="1175.8" y2="739.9" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<line x1="1183.4" y1="727.0" x2="1190.7" y2="740.1" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<circle cx="1183.4" cy="720.0" r="4.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+<polyline points="1775.0,334.0 1775.0,560.0 1300.0,560.0 1301.8,740.0" fill="none" stroke="#334155" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1782.0" y1="345.0" x2="1768.0" y2="345.0" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<line x1="1782.0" y1="351.0" x2="1768.0" y2="351.0" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<line x1="1301.6" y1="727.0" x2="1294.3" y2="740.1" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<line x1="1301.6" y1="727.0" x2="1309.2" y2="739.9" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<circle cx="1301.6" cy="720.0" r="4.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+<polyline points="515.0,1349.0 465.0,1349.0 465.0,809.0 420.0,831.0" fill="none" stroke="#334155" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="504.0" y1="1356.0" x2="504.0" y2="1342.0" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<line x1="498.0" y1="1356.0" x2="498.0" y2="1342.0" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<line x1="431.7" y1="825.3" x2="416.7" y2="824.3" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<line x1="431.7" y1="825.3" x2="423.3" y2="837.7" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<circle cx="438.0" cy="822.2" r="4.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+<polyline points="420.0,1349.0 445.0,1349.0 445.0,1415.0 515.0,1415.0" fill="none" stroke="#334155" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="431.0" y1="1342.0" x2="431.0" y2="1356.0" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<line x1="437.0" y1="1342.0" x2="437.0" y2="1356.0" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<line x1="502.0" y1="1415.0" x2="515.0" y2="1422.5" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<line x1="502.0" y1="1415.0" x2="515.0" y2="1407.5" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<circle cx="495.0" cy="1415.0" r="4.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+<polyline points="1045.0,789.0 985.0,789.0 985.0,1069.0 930.0,1069.0" fill="none" stroke="#C2410C" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1034.0" y1="796.0" x2="1034.0" y2="782.0" stroke="#C2410C" stroke-width="2" stroke-linecap="round"/>
+<line x1="1028.0" y1="796.0" x2="1028.0" y2="782.0" stroke="#C2410C" stroke-width="2" stroke-linecap="round"/>
+<line x1="943.0" y1="1069.0" x2="930.0" y2="1061.5" stroke="#C2410C" stroke-width="2" stroke-linecap="round"/>
+<line x1="943.0" y1="1069.0" x2="930.0" y2="1076.5" stroke="#C2410C" stroke-width="2" stroke-linecap="round"/>
+<line x1="941.0" y1="1062.0" x2="941.0" y2="1076.0" stroke="#C2410C" stroke-width="2" stroke-linecap="round"/>
+<polyline points="692.5,1300.0 693.5,1196.0" fill="none" stroke="#C2410C" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="685.6" y1="1288.9" x2="699.6" y2="1289.1" stroke="#C2410C" stroke-width="2" stroke-linecap="round"/>
+<line x1="685.7" y1="1282.9" x2="699.7" y2="1283.1" stroke="#C2410C" stroke-width="2" stroke-linecap="round"/>
+<line x1="693.3" y1="1209.0" x2="700.9" y2="1196.1" stroke="#C2410C" stroke-width="2" stroke-linecap="round"/>
+<line x1="693.3" y1="1209.0" x2="686.0" y2="1195.9" stroke="#C2410C" stroke-width="2" stroke-linecap="round"/>
+<circle cx="693.3" cy="1216.0" r="4.5" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.8"/>
+<polyline points="1440.0,789.0 1515.0,789.0 1515.0,794.0 1585.0,794.0" fill="none" stroke="#C2410C" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1451.0" y1="782.0" x2="1451.0" y2="796.0" stroke="#C2410C" stroke-width="2" stroke-linecap="round"/>
+<line x1="1457.0" y1="782.0" x2="1457.0" y2="796.0" stroke="#C2410C" stroke-width="2" stroke-linecap="round"/>
+<line x1="1572.0" y1="794.0" x2="1585.0" y2="801.5" stroke="#C2410C" stroke-width="2" stroke-linecap="round"/>
+<line x1="1572.0" y1="794.0" x2="1585.0" y2="786.5" stroke="#C2410C" stroke-width="2" stroke-linecap="round"/>
+<circle cx="1565.0" cy="794.0" r="4.5" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.8"/>
+<polyline points="2150.0,809.0 2075.0,809.0 2075.0,816.0 2005.0,816.0" fill="none" stroke="#C2410C" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="2139.0" y1="816.0" x2="2139.0" y2="802.0" stroke="#C2410C" stroke-width="2" stroke-linecap="round"/>
+<line x1="2133.0" y1="816.0" x2="2133.0" y2="802.0" stroke="#C2410C" stroke-width="2" stroke-linecap="round"/>
+<line x1="2018.0" y1="816.0" x2="2005.0" y2="808.5" stroke="#C2410C" stroke-width="2" stroke-linecap="round"/>
+<line x1="2018.0" y1="816.0" x2="2005.0" y2="823.5" stroke="#C2410C" stroke-width="2" stroke-linecap="round"/>
+<circle cx="2025.0" cy="816.0" r="4.5" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.8"/>
+<polyline points="1222.8,916.0 1222.8,1300.0" fill="none" stroke="#334155" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1229.8" y1="927.0" x2="1215.8" y2="927.0" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<line x1="1229.8" y1="933.0" x2="1215.8" y2="933.0" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<line x1="1222.8" y1="1287.0" x2="1215.2" y2="1300.0" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<line x1="1222.8" y1="1287.0" x2="1230.2" y2="1300.0" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<circle cx="1222.8" cy="1280.0" r="4.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+<polyline points="1353.1,916.0 1353.0,1070.0 1937.0,1070.0 1937.5,1295.0" fill="none" stroke="#334155" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1360.1" y1="927.0" x2="1346.1" y2="927.0" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<line x1="1360.1" y1="933.0" x2="1346.1" y2="933.0" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<line x1="1930.5" y1="1284.0" x2="1944.5" y2="1284.0" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<circle cx="1937.5" cy="1275.0" r="4.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+<rect x="1555" y="1060" width="180" height="19" rx="3" fill="#FFFFFF"/>
+<text x="1645.0" y="1070.0" font-family="DejaVu Sans, sans-serif" font-size="10.5" font-weight="normal" fill="#1E40AF" text-anchor="middle" dominant-baseline="central" font-style="italic">UNIQUE (związek 1 : 0..1)</text>
+<polyline points="1720.0,1344.0 1580.0,1344.0 1580.0,1393.0 1440.0,1393.0" fill="none" stroke="#334155" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1709.0" y1="1351.0" x2="1709.0" y2="1337.0" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<circle cx="1700.0" cy="1344.0" r="4.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+<line x1="1453.0" y1="1393.0" x2="1440.0" y2="1385.5" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<line x1="1453.0" y1="1393.0" x2="1440.0" y2="1400.5" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+<circle cx="1460.0" cy="1393.0" r="4.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+<rect x="2195" y="1295" width="355" height="180" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="2372.5" y="1315.0" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="bold" fill="#334155" text-anchor="middle" dominant-baseline="central">Wartości ENUM (sql/01_schema.sql)</text>
+<line x1="2207" y1="1330" x2="2538" y2="1330" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="2207.0" y="1348.0" font-family="DejaVu Sans Mono, monospace" font-size="9.8" font-weight="bold" fill="#334155" text-anchor="start" dominant-baseline="central">room.status:</text>
+<text x="2297.0" y="1348.0" font-family="DejaVu Sans Mono, monospace" font-size="9.6" font-weight="normal" fill="#475569" text-anchor="start" dominant-baseline="central">AVAILABLE, OCCUPIED,</text>
+<text x="2297.0" y="1367.0" font-family="DejaVu Sans Mono, monospace" font-size="9.6" font-weight="normal" fill="#475569" text-anchor="start" dominant-baseline="central">CLEANING, MAINTENANCE</text>
+<text x="2207.0" y="1386.0" font-family="DejaVu Sans Mono, monospace" font-size="9.8" font-weight="bold" fill="#334155" text-anchor="start" dominant-baseline="central">reservation:</text>
+<text x="2297.0" y="1386.0" font-family="DejaVu Sans Mono, monospace" font-size="9.6" font-weight="normal" fill="#475569" text-anchor="start" dominant-baseline="central">NEW, CONFIRMED, CHECKED_IN,</text>
+<text x="2297.0" y="1405.0" font-family="DejaVu Sans Mono, monospace" font-size="9.6" font-weight="normal" fill="#475569" text-anchor="start" dominant-baseline="central">COMPLETED, CANCELLED</text>
+<text x="2207.0" y="1424.0" font-family="DejaVu Sans Mono, monospace" font-size="9.8" font-weight="bold" fill="#334155" text-anchor="start" dominant-baseline="central">payment:</text>
+<text x="2297.0" y="1424.0" font-family="DejaVu Sans Mono, monospace" font-size="9.6" font-weight="normal" fill="#475569" text-anchor="start" dominant-baseline="central">CASH, CARD, TRANSFER, BLIK</text>
+<text x="2207.0" y="1443.0" font-family="DejaVu Sans Mono, monospace" font-size="9.8" font-weight="bold" fill="#334155" text-anchor="start" dominant-baseline="central">cleaning:</text>
+<text x="2297.0" y="1443.0" font-family="DejaVu Sans Mono, monospace" font-size="9.6" font-weight="normal" fill="#475569" text-anchor="start" dominant-baseline="central">SCHEDULED, IN_PROGRESS, DONE</text>
+<rect x="42" y="1650" width="2516" height="122" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="66.0" y="1674.0" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="central">Legenda (model relacyjny):</text>
+<rect x="66.0" y="1700.0" width="24.0" height="16" rx="3" fill="#FEF08A"/>
+<text x="78.0" y="1708.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#854D0E" text-anchor="middle" dominant-baseline="central">PK</text>
+<text x="96.0" y="1708.0" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">Klucz główny</text>
+<rect x="219.0" y="1700.0" width="24.0" height="16" rx="3" fill="#E0E7FF"/>
+<text x="231.0" y="1708.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#3730A3" text-anchor="middle" dominant-baseline="central">FK</text>
+<text x="249.0" y="1708.0" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">Klucz obcy</text>
+<rect x="362.0" y="1700.0" width="24.0" height="16" rx="3" fill="#DCFCE7"/>
+<text x="374.0" y="1708.0" font-family="DejaVu Sans, sans-serif" font-size="9.2" font-weight="bold" fill="#166534" text-anchor="middle" dominant-baseline="central">UQ</text>
+<text x="392.0" y="1708.0" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">UNIQUE</text>
+<rect x="507" y="1697" width="36" height="22" rx="4" fill="#EFF6FF" stroke="#1E40AF" stroke-width="2"/>
+<text x="552.0" y="1708.0" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">Tabela encji</text>
+<rect x="677" y="1697" width="36" height="22" rx="4" fill="#F5F3FF" stroke="#6D28D9" stroke-width="2"/>
+<text x="722.0" y="1708.0" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">Hierarchia (person → guest | employee)</text>
+<rect x="1037" y="1697" width="36" height="22" rx="4" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>
+<text x="1082.0" y="1708.0" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">Atrybut wielowartościowy (guest_phone)</text>
+<rect x="1402" y="1697" width="36" height="22" rx="4" fill="#FFF7ED" stroke="#C2410C" stroke-width="2"/>
+<text x="1447.0" y="1708.0" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="normal" fill="#0F172A" text-anchor="start" dominant-baseline="central">Tabela łącząca M:N z atrybutami</text>
+<text x="66.0" y="1745.0" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="start" dominant-baseline="central">Klucze konwersji:</text>
+<text x="202.0" y="1745.0" font-family="DejaVu Sans, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start" dominant-baseline="central">1:1 (podtyp) → PK = FK z ON DELETE CASCADE  •  1:0..1 → FK + UNIQUE  •  Unarny → employee.supervisor_id → employee.person_id  •  M:N → tabela pośrednia ze złożonym PK</text>
+<text x="1812.0" y="1745.0" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start" dominant-baseline="central" font-style="italic">Szczegółowy opis: docs/konwersja-er-relacyjny.md</text>
+</svg>
