@@ -7,6 +7,9 @@
 --   1. trg_reservation_room_guard_bi (issue #11) – blokuje rezerwację pokoju
 --                                                  w remoncie, kolizję terminów
 --                                                  oraz przekroczenie pojemności
+--   2. trg_cleaning_done_room_au     (issue #12) – po zakończeniu ostatniego
+--                                                  sprzątania automatycznie
+--                                                  zmienia status pokoju na AVAILABLE
 -- =============================================================
 
 SET NAMES utf8mb4;
@@ -68,6 +71,44 @@ BEGIN
     IF v_conflict_cnt > 0 THEN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'Wybrany pokój ma już kolidującą rezerwację w tym terminie.';
+    END IF;
+END //
+
+-- =============================================================
+-- Wyzwalacz 2: trg_cleaning_done_room_au
+-- Tabela i moment: AFTER UPDATE ON cleaning
+-- Scenariusz biznesowy: gdy pokojowa oznacza zadanie sprzątania jako
+-- zakończone (DONE), wyzwalacz sprawdza, czy dla tego pokoju nie
+-- pozostały inne niezakończone zadania sprzątania. Jeśli nie, a pokój
+-- ma aktualnie status CLEANING, automatycznie udostępnia go recepcji
+-- (zmiana statusu na AVAILABLE).
+-- Pokoje o statusie OCCUPIED lub MAINTENANCE nie są zmieniane.
+--
+-- Konstrukcje (issue #12):
+--   * instrukcja warunkowa IF
+--   * automatyczna synchronizacja stanu między tabelami (cleaning -> room)
+-- =============================================================
+DROP TRIGGER IF EXISTS trg_cleaning_done_room_au //
+
+CREATE TRIGGER trg_cleaning_done_room_au
+AFTER UPDATE ON cleaning
+FOR EACH ROW
+BEGIN
+    DECLARE v_pending_tasks INT UNSIGNED DEFAULT 0;
+
+    IF NEW.status = 'DONE' AND OLD.status <> 'DONE' THEN
+        SELECT COUNT(*)
+        INTO v_pending_tasks
+        FROM cleaning
+        WHERE room_id = NEW.room_id
+          AND status <> 'DONE';
+
+        IF v_pending_tasks = 0 THEN
+            UPDATE room
+            SET status = 'AVAILABLE'
+            WHERE room_id = NEW.room_id
+              AND status = 'CLEANING';
+        END IF;
     END IF;
 END //
 
